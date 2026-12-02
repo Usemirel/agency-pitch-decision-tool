@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirel Agency Pitch Decision Tool</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="skills/agency-pitch-decision/scripts/finance.js"></script>
+  <script defer src="recommendation.js"></script>
+  <script defer src="calculator.js"></script>
+</head>
+<body>
+  <a class="skip" href="#priorities">Skip to assessment</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="https://usemirel.com" target="_blank" rel="noopener noreferrer"><img src="assets/mirel-logo-coral.svg" alt="Mirel" width="82" height="28"></a>
+      <span class="masthead-label">Agency Pitch Decision Tool</span>
+      <span class="local-status">Runs locally</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>Should your<br class="hero-break"> agency pitch?</h1>
+        <p>Weigh what it will cost to pitch against the financial return, creative potential and reputational value of winning.</p>
+      </div>
+      <aside class="responsibility" aria-labelledby="responsibility-title">
+        <h2 id="responsibility-title">Decision support, not a decision.</h2>
+        <div id="disclaimer">
+          <p>This assessment is based on the information, estimates and assumptions you provide. Its calculations and recommendations are intended to support your agency's judgement, not replace it.</p>
+          <p>The tool does not predict or guarantee pitch success, financial returns, account duration, creative outcomes or reputational benefits. Actual outcomes may differ materially from the scenarios presented.</p>
+          <p>The final decision to participate in a pitch, and responsibility for that decision, remain entirely with your agency.</p>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="section-nav" aria-label="Assessment sections">
+      <a href="#priorities">Priorities</a>
+      <a href="#investment">Pitch investment</a>
+      <a href="#financial-return">Financial return</a>
+      <a href="#potential">Creative &amp; reputation</a>
+      <a href="#summary">Summary</a>
+      <a href="#scenarios">Scenarios</a>
+    </nav>
+
+    <noscript><p class="notice">This calculator needs JavaScript. Enable it in your browser and reopen this file.</p></noscript>
+
+    <form id="assessment" autocomplete="off">
+      <div class="assessment-grid">
+        <div class="input-panels">
+          <section class="panel" id="priorities" aria-labelledby="priorities-title" tabindex="-1">
+            <h2 id="priorities-title">Agency priorities</h2>
+            <fieldset>
+              <legend>What does your agency need from this opportunity?</legend>
+              <div class="priorities">
+                <label><input type="checkbox" name="priority" value="Profitable growth"> Profitable growth</label>
+                <label><input type="checkbox" name="priority" value="Short-term financial stability"> Short-term financial stability</label>
+                <label><input type="checkbox" name="priority" value="Creative fame and recognition"> Creative fame and recognition</label>
+                <label><input type="checkbox" name="priority" value="Stronger sector credentials"> Stronger sector credentials</label>
+                <label><input type="checkbox" name="priority" value="Improved agency positioning"> Improved agency positioning</label>
+                <label><input type="checkbox" name="priority" value="Recruitment appeal"> Recruitment appeal</label>
+                <label><input type="checkbox" name="priority" value="Future new business opportunities"> Future new business opportunities</label>
+              </div>
+            </fieldset>
+            <div class="field top-priority">
+              <label for="topPriority">What matters most, and why? <span class="optional">Optional</span></label>
+              <textarea id="topPriority" rows="2" placeholder="For example, build credible work in a sector we want to enter."></textarea>
+            </div>
+          </section>
+
+          <section class="panel" id="investment" aria-labelledby="investment-title" tabindex="-1">
+            <h2 id="investment-title">Pitch investment</h2>
+            <p class="section-help">Use internal cost rates. Enter zero where a cost or fee is known to be zero. Leave unknown figures blank.</p>
+            <div class="field currency-field">
+              <label for="currency">Currency</label>
+              <select id="currency" aria-describedby="currency-help">
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="USD">USD ($)</option>
+              </select>
+              <small id="currency-help">Use the same currency throughout. Changing it only changes formatting.</small>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="seniorHours">Senior team hours</label>
+                <input id="seniorHours" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+              </div>
+              <div class="field">
+                <label for="seniorRate">Senior internal hourly cost</label>
+                <div class="control">
+                  <span class="unit currency-unit" aria-hidden="true">€</span>
+                  <input id="seniorRate" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+                </div>
+              </div>
+              <div class="field">
+                <label for="otherHours">Other team hours</label>
+                <input id="otherHours" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+              </div>
+              <div class="field">
+                <label for="otherRate">Other internal hourly cost</label>
+                <div class="control">
+                  <span class="unit currency-unit" aria-hidden="true">€</span>
+                  <input id="otherRate" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+                </div>
+              </div>
+              <div class="field">
+                <label for="externalCosts">External pitch costs</label>
+                <div class="control">
+                  <span class="unit currency-unit" aria-hidden="true">€</span>
+                  <input id="externalCosts" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pitchFee">Pitch fee received or expected</label>
+                <div class="control">
+                  <span class="unit currency-unit" aria-hidden="true">€</span>
+                  <input id="pitchFee" type="number" min="0" step="any" inputmode="decimal" data-pitch>
+                </div>
+              </div>
+            </div>
+            <p class="assumption">The model assumes you incur these pitch costs and receive this pitch fee whether you win or lose.</p>
+          </section>
+
+          <section class="panel" id="financial-return" aria-labelledby="return-title" tabindex="-1">
+            <h2 id="return-title">Expected financial return</h2>
+            <p class="section-help">Choose the information you have. Contribution is the agency fee revenue left after the costs included here and may differ from accounting profit.</p>
+            <fieldset class="method">
+              <legend>How will you estimate revenue?</legend>
+              <div class="segmented">
+                <label><input type="radio" name="method" value="budget" checked> Expected fee budget</label>
+                <label><input type="radio" name="method" value="hours"> Billable hours and rates</label>
+              </div>
+            </fieldset>
+            <fieldset id="budget-inputs">
+              <legend class="sr-only">Expected fee budget</legend>
+              <p class="field-help">Include only agency fees. Exclude pass-through media, production and other third-party spending.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="feeRevenue">Expected agency fee revenue</label>
+                  <div class="control">
+                    <span class="unit currency-unit" aria-hidden="true">€</span>
+                    <input id="feeRevenue" type="number" min="0" step="any" inputmode="decimal" data-return>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="period">Period covered</label>
+                  <select id="period" data-return><option value="">Select a period</option><option value="monthly">Monthly</option><option value="annual">Annual</option><option value="contract">Total expected contract</option></select>
+                </div>
+                <div class="field">
+                  <label for="margin">Expected contribution margin (%)</label>
+                  <input id="margin" type="number" max="100" step="any" inputmode="decimal" data-return data-percent>
+                  <small>Negative margins are allowed.</small>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset id="hours-inputs" hidden disabled>
+              <legend class="sr-only">Expected billable hours and rates</legend>
+              <p class="field-help">Reflect non-billable servicing effort in your internal cost unless you include it separately. Count each cost only once.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="billableHours">Monthly billable hours</label>
+                  <input id="billableHours" type="number" min="0" step="any" inputmode="decimal" data-return>
+                </div>
+                <div class="field">
+                  <label for="billingRate">Blended hourly billing rate</label>
+                  <div class="control">
+                    <span class="unit currency-unit" aria-hidden="true">€</span>
+                    <input id="billingRate" type="number" min="0" step="any" inputmode="decimal" data-return>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="servicingRate">Blended internal hourly servicing cost</label>
+                  <div class="control">
+                    <span class="unit currency-unit" aria-hidden="true">€</span>
+                    <input id="servicingRate" type="number" min="0" step="any" inputmode="decimal" data-return>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="servicingCosts">Additional monthly servicing costs</label>
+                  <div class="control">
+                    <span class="unit currency-unit" aria-hidden="true">€</span>
+                    <input id="servicingCosts" type="number" min="0" step="any" inputmode="decimal" data-return>
+                    <small>Enter zero if none apply.</small>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+            <div class="field duration-field"><label for="duration">Expected account duration (months)</label><input id="duration" type="number" min="0" step="any" inputmode="decimal" data-common></div>
+          </section>
+
+          <section class="panel" id="potential" aria-labelledby="potential-title" tabindex="-1">
+            <h2 id="potential-title">Creative and reputational potential</h2>
+            <div class="qualitative-fields">
+              <div class="qualitative-column" role="group" aria-labelledby="creative-title">
+                <h3 id="creative-title">Creative potential and fame</h3>
+                <p class="field-help" id="creative-help">Consider the actual assignment, creative freedom, the client’s record of buying ambitious ideas, visibility, recognition and portfolio value.</p>
+                <div class="field">
+                  <label for="creative">Creative potential</label>
+                  <select id="creative" class="rating" aria-describedby="creative-help"></select>
+                </div>
+                <div class="field qualitative-note">
+                  <label for="creativeNote">Reason for your creative assessment <span class="optional">Optional</span>
+                  </label>
+                  <textarea id="creativeNote" rows="2"></textarea>
+                </div>
+              </div>
+              <div class="qualitative-column" role="group" aria-labelledby="reputation-title">
+                <h3 id="reputation-title">Reputational value</h3>
+                <p class="field-help" id="reputation-help">Consider the client's value as a credential, fit with your positioning, sector access, credibility with prospects, recruitment appeal and permission to publicise the relationship.</p>
+                <div class="field">
+                  <label for="reputation">Reputational value</label>
+                  <select id="reputation" class="rating" aria-describedby="reputation-help"></select>
+                </div>
+                <div class="field qualitative-note">
+                  <label for="reputationNote">Reason for your reputational assessment <span class="optional">Optional</span>
+                  </label>
+                  <textarea id="reputationNote" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="decision-preview" aria-labelledby="preview-title">
+          <h2 id="preview-title">Should we pitch?</h2>
+          <div id="preview-recommendation" class="recommendation" role="status"></div>
+          <dl id="preview-values" class="metric-list"></dl>
+          <a href="#summary">See the full assessment ↓</a>
+        </aside>
+      </div>
+
+      <section class="panel full-assessment" id="summary" aria-labelledby="summary-title" tabindex="-1">
+        <h2 id="summary-title">Assessment summary</h2>
+        <p id="missing-note" class="field-help"></p>
+        <div class="outcomes">
+          <section aria-labelledby="investment-results-title">
+            <h3 id="investment-results-title">Your investment in this pitch</h3>
+            <dl id="investment-results" class="metric-list"></dl>
+            <p class="field-help">Person-days use an eight-hour day and represent combined team capacity.</p>
+          </section>
+          <section aria-labelledby="win-results-title">
+            <h3 id="win-results-title">If you win</h3>
+            <dl id="win-results" class="metric-list"></dl>
+            <p id="payback-note" class="field-help"></p>
+          </section>
+          <section aria-labelledby="loss-results-title">
+            <h3 id="loss-results-title">If you lose</h3>
+            <dl id="loss-results" class="metric-list"></dl>
+            <p id="loss-note" class="field-help"></p>
+            <p id="external-note" class="field-help"></p>
+          </section>
+        </div>
+        <figure class="timeline" aria-labelledby="timeline-title">
+          <figcaption id="timeline-title">Time to recover the pitch investment vs. account duration</figcaption>
+          <div id="payback-chart"></div>
+        </figure>
+
+        <div class="assessment-notes">
+          <section class="summary-strategy" aria-labelledby="strategy-summary-title">
+            <h3 id="strategy-summary-title">Agency priorities and strategic potential</h3>
+            <dl id="strategic-summary"></dl>
+          </section>
+          <section class="financial-reference" id="financial-reference" aria-labelledby="reference-title" hidden>
+            <h3 id="reference-title">What would make this pitch financially worthwhile?</h3>
+            <p id="reference-intro" class="field-help">Each change is an independent way to reach break-even if you win.</p>
+            <dl id="reference-results" class="metric-list"></dl>
+            <a href="#scenarios">Explore changes to the pitch</a>
+          </section>
+        </div>
+
+        <details class="inline-details" id="repeated-pitches">
+          <summary>What if you don't win every pitch?</summary>
+          <p>These figures assume comparable pitches, account economics and win probabilities. They include the investment in unsuccessful pitches. They do not mean you receive only a percentage of the winning account's revenue.</p>
+          <p>The average number of pitches is an estimate across comparable opportunities. The number needed for any particular win will vary.</p>
+          <div class="field">
+            <label for="winProbability">Estimated win probability (%) <span class="optional">Optional</span></label>
+            <input id="winProbability" type="number" min="0" max="100" step="any" inputmode="decimal" data-repeat data-percent aria-describedby="win-help">
+            <small id="win-help">Enter a value above 0% and up to 100%. Use your own estimate for comparable pitches. The bidder count alone cannot establish your odds.</small>
+          </div>
+          <dl id="repeated-results" class="metric-list"></dl>
+          <p id="repeated-note" class="field-help"></p>
+        </details>
+
+        <details class="inline-details">
+          <summary>Financial assumptions and limitations</summary>
+          <p>The model assumes that pitch costs and the pitch fee apply on a win or a loss. It excludes cash timing, financing costs, discounting, taxes and opportunity costs. Account contribution depends on the costs you include and can differ from accounting profit.</p>
+          <dl id="assumptions-list"></dl>
+        </details>
+        <button type="button" class="primary-button" id="copy-summary">Copy internal decision paper</button>
+        <p id="copy-status" class="field-help" role="status" hidden></p>
+        <div id="copy-fallback" class="field" hidden>
+          <label for="copy-text">Assessment text for manual copy</label>
+          <textarea id="copy-text" rows="8" readonly></textarea>
+        </div>
+      </section>
+
+      <section id="scenarios" class="panel scenarios" aria-labelledby="scenarios-title" tabindex="-1">
+        <h2 id="scenarios-title">What would make this pitch worth pursuing? <span class="optional">Optional</span></h2>
+        <p class="section-help">Compare each scenario with the baseline above. Scenario inputs never replace the baseline.</p>
+        <details id="general-scenario" class="scenario">
+          <summary>Change pitch or account assumptions</summary>
+          <p class="field-help">Enter only the values you want to test. Blank fields use the current baseline. Each change is an illustrative assumption.</p>
+          <div id="scenario-fields" class="fields"></div>
+          <p id="general-status" class="field-help" role="status"></p>
+          <div id="general-results"></div>
+        </details>
+        <details id="efficiency-scenario" class="scenario">
+          <summary>What if pitching didn't take so much time?</summary>
+          <div class="efficiency-intro">
+            <p>Preparing the strategy for a pitch can consume a substantial amount of your team’s time.</p>
+            <p>Mirel is strategy software built for creative agencies. It helps strategists work through research, audience understanding, positioning and campaign strategy.</p>
+            <p>Use this scenario to see how reducing strategic preparation time could change the economics of your pitch. Use hours already included in one baseline team.</p>
+          </div>
+          <p class="assumption">Illustrative scenario using your own assumptions, not a Mirel performance forecast. Assumes unchanged quality, scope and win probability.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="team">Team doing this strategy work</label>
+              <select id="team" data-strategy><option value="">Select a team</option><option value="senior">Senior team</option><option value="other">Other team</option></select>
+            </div>
+            <div class="field">
+              <label for="strategyHours">Current strategy preparation hours</label>
+              <input id="strategyHours" type="number" min="0" step="any" inputmode="decimal" data-strategy>
+            </div>
+            <div class="field inherited-rate">
+              <span>Internal hourly cost from your baseline</span>
+              <output id="inherited-rate" for="team seniorRate otherRate">Select a team to see its baseline rate.</output>
+            </div>
+            <div class="field">
+              <label for="reductionType">How to enter the reduction</label>
+              <select id="reductionType" data-strategy><option value="hours">Hours saved</option><option value="fraction">Percentage saved</option></select>
+            </div>
+            <div class="field">
+              <label for="reduction" id="reduction-label">Assumed hours saved</label>
+              <input id="reduction" type="number" min="0" step="any" inputmode="decimal" data-strategy>
+            </div>
+            <div class="field">
+              <label for="additionalCosts">Additional software or external costs</label>
+              <div class="control">
+                <span class="unit currency-unit" aria-hidden="true">€</span>
+                <input id="additionalCosts" type="number" min="0" step="any" inputmode="decimal" data-strategy>
+              </div>
+              <small>Enter zero if none apply.</small>
+            </div>
+          </div>
+          <p id="efficiency-status" class="field-help" role="status"></p>
+          <div id="efficiency-results"></div>
+          <p class="learn-more"><a href="https://usemirel.com" target="_blank" rel="noopener noreferrer">Learn more about Mirel</a></p>
+        </details>
+      </section>
+    </form>
+  </main>
+
+  <footer class="shell footer">
+    <span>Built by Mirel</span>
+    <span>Assessment inputs stay in this page.</span>
+  </footer>
+</body>
+</html>

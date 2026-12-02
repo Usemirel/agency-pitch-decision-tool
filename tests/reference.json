@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "seniorHours": 24,
+    "seniorRate": 100,
+    "otherHours": 80,
+    "otherRate": 60,
+    "externalCosts": 500,
+    "pitchFee": 2000,
+    "winProbability": 0.25,
+    "method": "budget",
+    "feeRevenue": 240000,
+    "period": "annual",
+    "margin": 0.2,
+    "duration": 24
+  },
+  "expected": {
+    "directCost": 7700,
+    "netInvestment": 5700,
+    "costPerWin": 22800,
+    "monthlyRevenue": 20000,
+    "monthlyContribution": 4000,
+    "lifetimeContribution": 96000,
+    "payback": 1.425,
+    "riskAdjustedPayback": 5.7,
+    "expectedContribution": 18300,
+    "breakEven": 0.059375,
+    "teamHours": 104,
+    "personDays": 13,
+    "internalCost": 7200,
+    "externalCosts": 500,
+    "pitchFee": 2000,
+    "netExternal": -1500,
+    "lossOutcome": -5700,
+    "winProbability": 0.25,
+    "pitchesPerWin": 4,
+    "duration": 24,
+    "totalRevenue": 480000,
+    "winOutcome": 90300
+  },
+  "strategy": {
+    "team": "senior",
+    "strategyHours": 12,
+    "reductionType": "fraction",
+    "reduction": 0.5,
+    "additionalCosts": 100
+  }
+}
