@@ -12,6 +12,9 @@ const returnFields = Object.values(returnGroups).flatMap((group) => [...group.qu
 const baselineControls = [...pitchFields, ...returnFields, ...commonFields, winProbability];
 const scenarioControls = new Map();
 const ratings = ["Unknown or insufficient information", "Low", "Moderate", "High"];
+const mobileResults = byId("mobile-results");
+const draftKey = "mirel-agency-pitch-assessment-v1";
+let assessmentRevision = 0;
 
 const investmentKeys = ["teamHours", "personDays", "internalCost", "externalCosts", "pitchFee", "directCost", "netInvestment"];
 const winKeys = ["totalRevenue", "duration", "monthlyContribution", "lifetimeContribution", "payback", "winOutcome"];
@@ -275,10 +278,11 @@ function renderBaseline(baseline, model, active, currency) {
   const preview = byId("preview-recommendation");
   const content = [node("h3", recommendation.title), ...recommendationLines.map((line) => node("p", line))];
   if (preview.textContent !== content.map((item) => item.textContent).join("")) preview.replaceChildren(...content);
-  showPairs("preview-values", [
-    ["If you win", metricText("winOutcome", baseline.values.winOutcome, currency)],
-    ["If you lose", metricText("lossOutcome", baseline.values.lossOutcome, currency)],
-  ]);
+  const winOutcome = metricText("winOutcome", baseline.values.winOutcome, currency);
+  const lossOutcome = metricText("lossOutcome", baseline.values.lossOutcome, currency);
+  showPairs("preview-values", [["If you win", winOutcome], ["If you lose", lossOutcome]]);
+  setText(byId("mobile-win"), winOutcome);
+  setText(byId("mobile-lose"), lossOutcome);
   const issues = active.filter((control) => control !== winProbability && baseline.issues[control.id]);
   const missing = issues.filter((control) => baseline.issues[control.id] === "missing").map(labelFor);
   const invalid = issues.filter((control) => baseline.issues[control.id] !== "missing").map(labelFor);
@@ -542,15 +546,18 @@ function copyText(assessment) {
 
 async function copyAssessment() {
   const text = copyText(update());
+  const revision = assessmentRevision;
   const status = byId("copy-status");
   const fallback = byId("copy-fallback");
   const copy = byId("copy-text");
   status.hidden = false;
   try {
     await navigator.clipboard.writeText(text);
+    if (revision !== assessmentRevision) return;
     fallback.hidden = true;
     setText(status, "Decision paper copied.");
   } catch {
+    if (revision !== assessmentRevision) return;
     copy.value = text;
     fallback.hidden = false;
     copy.focus();
@@ -559,14 +566,147 @@ async function copyAssessment() {
   }
 }
 
+function restoreDraft(controls, priorities) {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(draftKey));
+    if (!draft?.fields || !Array.isArray(draft.priorities)) return;
+    for (const control of controls) {
+      const value = draft.fields[control.id];
+      if (control.type === "radio") control.checked = value === true;
+      else if (typeof value === "string" &&
+        (control.tagName !== "SELECT" || [...control.options].some((option) => option.value === value))) {
+        control.value = value;
+      }
+    }
+    if (!form.querySelector("[name=method]:checked")) form.querySelector("[name=method]").checked = true;
+    for (const control of priorities) control.checked = draft.priorities.includes(control.value);
+  } catch {
+    // Session storage can be disabled or unavailable for local files.
+  }
+}
+
+function setupMobileResults() {
+  // The website sizes its same-origin frame to the full calculator height.
+  const frame = window.frameElement;
+  const host = frame ? window.parent : window;
+  const viewport = host.visualViewport;
+  const header = frame && host.document.querySelector(".site-header");
+  const narrow = matchMedia("(max-width: 820px)");
+  let pending = false;
+
+  function position() {
+    pending = false;
+    mobileResults.hidden = !narrow.matches;
+    if (!narrow.matches) return;
+    const viewportTop = viewport?.offsetTop ?? 0;
+    const viewportBottom = viewportTop + (viewport?.height ?? host.innerHeight);
+    if (!frame) {
+      mobileResults.style.bottom = `${Math.max(0, document.documentElement.clientHeight - viewportBottom)}px`;
+      return;
+    }
+    const bounds = frame.getBoundingClientRect();
+    const top = Math.max(bounds.top, viewportTop, header?.getBoundingClientRect().bottom ?? 0);
+    const bottom = Math.min(bounds.bottom, viewportBottom);
+    const height = mobileResults.offsetHeight;
+    mobileResults.hidden = bottom - top < height;
+    mobileResults.style.top = `${bottom - bounds.top + window.scrollY - height}px`;
+  }
+
+  function schedulePosition() {
+    if (pending) return;
+    pending = true;
+    host.requestAnimationFrame(position);
+  }
+
+  host.addEventListener("scroll", schedulePosition, { passive: true });
+  host.addEventListener("resize", schedulePosition);
+  viewport?.addEventListener("resize", schedulePosition);
+  viewport?.addEventListener("scroll", schedulePosition);
+  narrow.addEventListener("change", schedulePosition);
+  if (frame) {
+    mobileResults.classList.add("mobile-results-embedded");
+    window.addEventListener("scroll", schedulePosition, { passive: true });
+    const resize = new ResizeObserver(schedulePosition);
+    resize.observe(frame);
+  }
+  mobileResults.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const summary = byId("summary");
+    summary.focus({ preventScroll: true });
+    summary.scrollIntoView();
+    if (header) {
+      const covered = header.getBoundingClientRect().bottom -
+        frame.getBoundingClientRect().top - summary.getBoundingClientRect().top;
+      if (covered > 0) host.scrollBy(0, -covered - 16);
+    }
+  });
+  position();
+}
+
+function zeroIfBlank(control) {
+  if (inputValue(control) === undefined) control.value = "0";
+}
+
 setupFields();
+const draftControls = [...form.querySelectorAll("input[id], select[id], textarea[id]:not([readonly])")];
+const priorities = [...form.querySelectorAll("[name=priority]")];
+restoreDraft(draftControls, priorities);
 update();
+setupMobileResults();
+
+function clearCopy() {
+  assessmentRevision++;
+  byId("copy-status").hidden = true;
+  byId("copy-fallback").hidden = true;
+  byId("copy-text").value = "";
+}
+
+function assessmentChanged() {
+  clearCopy();
+  setText(byId("clear-status"), "");
+  update();
+  try {
+    const fields = Object.fromEntries(draftControls.map((control) => [
+      control.id, control.type === "radio" ? control.checked : control.value,
+    ]));
+    sessionStorage.setItem(draftKey, JSON.stringify({
+      fields, priorities: priorities.filter((control) => control.checked).map((control) => control.value),
+    }));
+  } catch {
+    // The calculator still works without reload recovery.
+  }
+}
+
 form.addEventListener("input", (event) => {
   if (event.target === byId("copy-text")) return;
   if (event.target === byId("reductionType")) byId("reduction").value = "";
-  byId("copy-status").hidden = true;
-  byId("copy-fallback").hidden = true;
+  assessmentChanged();
+});
+form.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (button?.dataset.zero) {
+    zeroIfBlank(byId(button.dataset.zero));
+  } else if (button?.id === "zero-other-team") {
+    const hours = byId("otherHours");
+    zeroIfBlank(hours);
+    if (hours.valueAsNumber === 0) zeroIfBlank(byId("otherRate"));
+  } else {
+    return;
+  }
+  assessmentChanged();
+});
+byId("clear-assessment").addEventListener("click", () => {
+  form.reset();
+  for (const details of form.querySelectorAll("details[open]")) details.open = false;
+  clearCopy();
+  try {
+    sessionStorage.removeItem(draftKey);
+  } catch {
+    // Clearing the form also works without session storage.
+  }
   update();
+  setText(byId("clear-status"), "Assessment cleared.");
 });
 form.addEventListener("submit", (event) => event.preventDefault());
 byId("copy-summary").addEventListener("click", copyAssessment);

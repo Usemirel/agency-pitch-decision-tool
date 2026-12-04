@@ -2,15 +2,17 @@
 
 Is a pitch worth your agency’s investment? Weigh what winning could contribute against the money and team capacity you would commit, and what the opportunity could mean for your creative work and reputation.
 
+**[Try it in your browser](https://usemirel.com/tools/agency-pitch-decision-tool)**
+
 ## Three ways to use it
 
 ### Browser calculator
 
-Download the [offline browser ZIP](https://github.com/Usemirel/agency-pitch-decision-tool/releases/download/v1.0.0/agency-pitch-decision-tool-v1.0.0.zip), extract it, and open `calculator.html` in your browser. Keep the extracted folder intact. If you have the full repository, open [calculator.html](calculator.html) from your local copy.
+Download the [offline browser ZIP](https://github.com/Usemirel/agency-pitch-decision-tool/releases/download/v1.0.1/agency-pitch-decision-tool-v1.0.1.zip), extract it, and open `calculator.html` in your browser. Keep the extracted folder intact. If you have the full repository, open [calculator.html](calculator.html) from your local copy.
 
 Choose your priorities, enter your pitch and account assumptions, and compare the outcomes of winning and losing. You can model changes to the fee, effort or account economics and copy a decision paper for your team.
 
-The calculator runs locally. It works offline and does not transmit or store your assessment inputs. The planned hosted address is [usemirel.com/tools/agency-pitch-decision-tool](https://usemirel.com/tools/agency-pitch-decision-tool).
+The calculator runs locally, including offline. When session storage is available, a draft survives reloads in the same browser tab. Use **Clear assessment** to remove the draft and **Copy internal decision paper** to share your results. Assessment inputs stay in your browser and out of the URL.
 
 ### ChatGPT skill
 

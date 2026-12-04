@@ -107,6 +107,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--black); width:
 .decision-preview .metric-list dt { color: var(--quiet); }
 .decision-preview .metric-list dd { font-size: 1.2rem; }
 .decision-preview > a { display: inline-block; margin-block-start: .9rem; font-size: .85rem; }
+.mobile-results { display: none; }
 
 .full-assessment { margin-block-start: 1.5rem; }
 #missing-note:empty { display: none; }
@@ -146,6 +147,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--black); width:
 #repeated-results, #assumptions-list { max-width: 700px; }
 .primary-button { background: var(--black); border: 1px solid var(--black); color: var(--paper); padding: 15px 20px; cursor: pointer; font-weight: 800; font-size: .875rem; margin-block-start: 1rem; min-height: 50px; }
 .primary-button:hover { background: var(--coral); color: var(--black); }
+.assessment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-block-start: 1rem; }
+.assessment-actions .primary-button { margin-block-start: 0; }
+.text-button { justify-self: start; padding: .4rem 0; min-height: 44px; background: transparent; border: 0; color: var(--ink); cursor: pointer; font-size: .85rem; font-weight: 700; text-align: start; text-decoration: underline; text-underline-offset: .24em; }
+.text-button:hover { text-decoration-thickness: 2px; }
+#clear-status:not(:empty) { margin-block-start: .55rem; }
 #copy-status, #copy-fallback { margin-block-start: .55rem; }
 .scenarios { margin-block: 1.5rem 0; }
 .scenario { border: 1px solid var(--line); padding: .85rem 1rem; }
@@ -177,6 +183,27 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--black); width:
   .hero-break { display: none; }
   .section-nav { gap: .25rem 1rem; }
   .scenario .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body { padding-block-end: calc(5rem + env(safe-area-inset-bottom)); }
+  .mobile-results {
+    position: fixed;
+    z-index: 2;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: .8rem;
+    padding: .45rem max(1rem, env(safe-area-inset-right)) calc(.45rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    background: var(--black);
+    border-block-start: 3px solid var(--coral);
+    color: var(--white);
+    font-size: .75rem;
+    text-decoration: none;
+  }
+  .mobile-results strong { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .mobile-results-arrow { font-size: 1.2rem; }
+  .mobile-results:focus-visible { outline-color: var(--coral); outline-offset: -5px; }
+  .mobile-results-embedded { position: absolute; bottom: auto; }
 }
 @media (max-width: 600px) {
   .outcomes, .assessment-notes, .qualitative-fields { grid-template-columns: minmax(0, 1fr); }

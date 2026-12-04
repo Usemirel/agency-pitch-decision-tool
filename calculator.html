@@ -103,6 +103,7 @@
                   <span class="unit currency-unit" aria-hidden="true">€</span>
                   <input id="otherRate" type="number" min="0" step="any" inputmode="decimal" data-pitch>
                 </div>
+                <button type="button" class="text-button" id="zero-other-team">No other team time</button>
               </div>
               <div class="field">
                 <label for="externalCosts">External pitch costs</label>
@@ -110,6 +111,7 @@
                   <span class="unit currency-unit" aria-hidden="true">€</span>
                   <input id="externalCosts" type="number" min="0" step="any" inputmode="decimal" data-pitch>
                 </div>
+                <button type="button" class="text-button" data-zero="externalCosts">No external pitch costs</button>
               </div>
               <div class="field">
                 <label for="pitchFee">Pitch fee received or expected</label>
@@ -117,6 +119,7 @@
                   <span class="unit currency-unit" aria-hidden="true">€</span>
                   <input id="pitchFee" type="number" min="0" step="any" inputmode="decimal" data-pitch>
                 </div>
+                <button type="button" class="text-button" data-zero="pitchFee">No pitch fee</button>
               </div>
             </div>
             <p class="assumption">The model assumes you incur these pitch costs and receive this pitch fee whether you win or lose.</p>
@@ -128,8 +131,8 @@
             <fieldset class="method">
               <legend>How will you estimate revenue?</legend>
               <div class="segmented">
-                <label><input type="radio" name="method" value="budget" checked> Expected fee budget</label>
-                <label><input type="radio" name="method" value="hours"> Billable hours and rates</label>
+                <label><input type="radio" id="method-budget" name="method" value="budget" checked> Expected fee budget</label>
+                <label><input type="radio" id="method-hours" name="method" value="hours"> Billable hours and rates</label>
               </div>
             </fieldset>
             <fieldset id="budget-inputs">
@@ -181,8 +184,8 @@
                   <div class="control">
                     <span class="unit currency-unit" aria-hidden="true">€</span>
                     <input id="servicingCosts" type="number" min="0" step="any" inputmode="decimal" data-return>
-                    <small>Enter zero if none apply.</small>
                   </div>
+                  <button type="button" class="text-button" data-zero="servicingCosts">No additional servicing costs</button>
                 </div>
               </div>
             </fieldset>
@@ -287,7 +290,11 @@
           <p>The model assumes that pitch costs and the pitch fee apply on a win or a loss. It excludes cash timing, financing costs, discounting, taxes and opportunity costs. Account contribution depends on the costs you include and can differ from accounting profit.</p>
           <dl id="assumptions-list"></dl>
         </details>
-        <button type="button" class="primary-button" id="copy-summary">Copy internal decision paper</button>
+        <div class="assessment-actions">
+          <button type="button" class="primary-button" id="copy-summary">Copy internal decision paper</button>
+          <button type="button" class="text-button" id="clear-assessment">Clear assessment</button>
+        </div>
+        <p id="clear-status" class="field-help" role="status"></p>
         <p id="copy-status" class="field-help" role="status" hidden></p>
         <div id="copy-fallback" class="field" hidden>
           <label for="copy-text">Assessment text for manual copy</label>
@@ -353,7 +360,14 @@
 
   <footer class="shell footer">
     <span>Built by Mirel</span>
-    <span>Assessment inputs stay in this page.</span>
+    <span>Assessment inputs stay in your browser.</span>
   </footer>
+
+  <a class="mobile-results" id="mobile-results" href="#summary" hidden>
+    <span>If you win <strong id="mobile-win"></strong></span>
+    <span>If you lose <strong id="mobile-lose"></strong></span>
+    <span class="sr-only">See the full assessment</span>
+    <span class="mobile-results-arrow" aria-hidden="true">↓</span>
+  </a>
 </body>
 </html>
